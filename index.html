@@ -1,132 +1,314 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>suromi</title>
-<link rel="stylesheet" href="files/style.css">
-<link rel="icon" href="images/Designer_3.png" type="image/png">
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="logo">suromi@terminal:~$</div>
-  <div class="menu">
-    <li><button id="searchBtn">search</button></li>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <title>
+   suromi | Cybersecurity student blog
+  </title>
+  <link href="files/style.css" rel="stylesheet"/>
+  <link href="images/Designer_3.png" rel="icon" type="image/png"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+ </head>
+ <body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+   <a class="logo" href="#home">
+    suromi
+    <span>
+     @terminal
+    </span>
+    :~$
+   </a>
+   <div class="menu">
+    <a data-view="home" href="#home">
+     Home
+    </a>
+    <a data-view="blog" href="#blog">
+     Blog
+    </a>
+    <a data-view="writeups" href="#writeups">
+     Writeups
+    </a>
+    <a data-view="projects" href="#projects">
+     Projects
+    </a>
+    <a data-view="about" href="#about">
+     About
+    </a>
+    <button aria-controls="searchPanel" aria-expanded="true" id="searchBtn">
+     Search
+     <kbd>
+      /
+     </kbd>
+    </button>
+   </div>
+  </nav>
+  <!-- SEARCH PANEL -->
+  <div class="container">
+   <!-- SIDEBAR -->
+   <aside class="sidebar">
+    <div class="profile-card">
+     <p class="eyebrow">
+      ~/profile
+     </p>
+     <img alt="suromi profile picture" class="profile" src="images/profile.jpeg"/>
+     <h2>
+      suromi
+      <span class="prompt">
+       _
+      </span>
+     </h2>
+     <p class="bio">
+      Cybersecurity student
+      <br/>
+      Arch Linux user
+     </p>
+     <p>
+      Exploring Linux, web security and CTFs. Documenting what I learn along the way.
+     </p>
+     <h3>
+      Find me
+     </h3>
+     <div class="social">
+      <a href="https://github.com/suromi-kiu">
+       GitHub ↗
+      </a>
+     </div>
+     <h3>
+      Interests
+     </h3>
+     <div class="tags">
+      <span>
+       Linux
+      </span>
+      <span>
+       CTF
+      </span>
+      <span>
+       Web security
+      </span>
+      <span>
+       Hyprland
+      </span>
+     </div>
+    </div>
+   </aside>
+   <!-- MAIN -->
+   <main class="content">
+    <section class="hero" id="home">
+     <p class="eyebrow">
+      suromi@terminal:~$ cat welcome.txt
+     </p>
+     <h1>
+      Learning security.
+      <br/>
+      <em>
+       One terminal at a time.
+      </em>
+     </h1>
+     <p>
+      Notes, writeups and projects from my cybersecurity journey.
+     </p>
+     <a class="cta" href="#blog">
+      Explore the blog →
+     </a>
+    </section>
+    <section hidden="" id="about">
+     <p class="eyebrow">
+      ~/about
+     </p>
+     <h2>
+      About me
+     </h2>
+     <p>
+      I'm a cybersecurity student and Arch Linux user exploring Linux, web security, CTFs and technical projects. This site is my space to document what I learn.
+     </p>
+    </section>
+    <section id="blog">
+     <div class="section-heading">
+      <div>
+       <p class="eyebrow">
+        ~/blog
+       </p>
+       <h2 id="listingTitle">
+        Latest entries
+       </h2>
+      </div>
+      <span>
+       suromi@terminal:~$ ls -la
+      </span>
+     </div>
+     <div class="search-panel" id="searchPanel">
+      <label for="searchInput">
+       Search the archive
+      </label>
+      <div class="search-row">
+       <input id="searchInput" placeholder="Search titles, descriptions or tags…" type="search"/>
+       <button id="clearSearch" type="button">
+        Clear
+       </button>
+      </div>
+      <div aria-label="Filter by tag" class="tag-filters" id="tagFilters">
+      </div>
+      <p id="resultCount" role="status">
+      </p>
+     </div>
+     <div hidden="" id="emptyResults">
+      No entries match your search. Try another keyword or clear the filters.
+     </div>
+     <div id="postsContainer">
+      <a aria-label="ArchLinux Installation Guide" class="post" data-category="tutorials" href="projects/ArchLinux_Installation/index.html">
+       <h3>
+        ArchLinux Installation Guide
+       </h3>
+       <p>
+        Install ArchLinux
+       </p>
+       <div class="tags">
+        <span>
+         linux
+        </span>
+        <span>
+         ArchLinux
+        </span>
+        <span>
+         Installation
+        </span>
+        <span>
+         Nvidia Drivers
+        </span>
+       </div>
+      </a>
+      <a aria-label="Installing Hyprland + ArchLinux" class="post" data-category="tutorials" href="projects/Hyprland_and_Archlinux/index.html">
+       <h3>
+        Installing Hyprland + ArchLinux
+       </h3>
+       <p>
+        Install and Set up ArchLinux + Hyrpland
+       </p>
+       <div class="tags">
+        <span>
+         linux
+        </span>
+        <span>
+         ArchLinux
+        </span>
+        <span>
+         Hyprland
+        </span>
+        <span>
+         Installation
+        </span>
+       </div>
+      </a>
+      <a aria-label="Bandit exercises" class="post" data-category="writeups" href="projects/bandit_lab/index.html">
+       <h3>
+        Bandit exercises
+       </h3>
+       <p>
+        In this sections we are going to complete the bandit lab
+       </p>
+       <div class="tags">
+        <span>
+         Bandit
+        </span>
+        <span>
+         linux
+        </span>
+        <span>
+         Bash
+        </span>
+        <span>
+         SSH
+        </span>
+       </div>
+      </a>
+      <a aria-label="Crack The Gate 2" class="post" data-category="writeups" href="projects/crack_the_gate2/index.html">
+       <h3>
+        Crack The Gate 2
+       </h3>
+       <p>
+        In this section we are going to complete the machine named "Crack The Gate 2" from PicoCTF
+       </p>
+       <div class="tags">
+        <span>
+         PicoCTF
+        </span>
+        <span>
+         linux
+        </span>
+        <span>
+         Web Exploitation
+        </span>
+        <span>
+         Server
+        </span>
+        <span>
+         Web
+        </span>
+        <span>
+         Caido
+        </span>
+       </div>
+      </a>
+      <a aria-label="Cap (HTB Machine)" class="post" data-category="writeups" href="projects/cap_htb_machine/index.html">
+       <h3>
+        Cap (HTB Machine)
+       </h3>
+       <p>
+        In this sections We are going to complete the Cap machine from HTB, lets check how much it takes us
+       </p>
+       <div class="tags">
+        <span>
+         Openvpn
+        </span>
+        <span>
+         linux
+        </span>
+        <span>
+         Bash
+        </span>
+        <span>
+         Server
+        </span>
+        <span>
+         Web
+        </span>
+        <span>
+         HTB
+        </span>
+        <span>
+         IDOR
+        </span>
+       </div>
+      </a>
+      <a aria-label="Cei Project (Kitty vs Gnome)" class="post" data-category="projects" href="projects/kitty_vs_gnome/index.html">
+       <h3>
+        Cei Project (Kitty vs Gnome)
+       </h3>
+       <p>
+        Comparing Kitty vs Gnome-terminal
+       </p>
+       <div class="tags">
+        <span>
+         linux
+        </span>
+        <span>
+         Kitty
+        </span>
+        <span>
+         Gnome-terminal
+        </span>
+       </div>
+      </a>
+     </div>
+     <div id="pagination">
+     </div>
+    </section>
+   </main>
   </div>
-</nav>
-
-<!-- SEARCH PANEL -->
-<div id="searchPanel" class="search-panel hidden">
-  <input type="text" id="searchInput" placeholder="search projects...">
-  <div id="tagFilters" class="tag-filters"></div>
-</div>
-
-<div class="container">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <img src="images/profile.jpeg" class="profile">
-  <h2>suromi</h2>
-
-  <p class="bio">
-    pentesting student<br>
-    arch linux user<br>
-  </p>
-
-  <div class="social">
-    <a href="https://github.com/suromi-kiu">github</a>
-  </div>
-</aside>
-
-<!-- MAIN -->
-<main class="content">
-<h2>latest projects</h2>
-
-<!-- WRAPPER FOR PAGINATION -->
-<div id="postsContainer">
-
-<a class="post" href="projects/ArchLinux_Installation/index.html">
-<h3>> ArchLinux Installation Guide</h3>
-<p>Install ArchLinux</p>
-<div class="tags">
-<span>linux</span>
-<span>ArchLinux</span>
-<span>Installation</span>
-<span>Nvidia Drivers</span>
-</div>
-</a>
-
-<a class="post" href="projects/Hyprland_and_Archlinux/index.html">
-<h3>> Installing Hyprland + ArchLinux</h3>
-<p>Install and Set up ArchLinux + Hyrpland</p>
-<div class="tags">
-<span>linux</span>
-<span>ArchLinux</span>
-<span>Hyprland</span>
-<span>Installation</span>
-</div>
-</a>
-
-<a class="post" href="projects/bandit_lab/index.html">
-<h3>> Bandit exercises</h3>
-<p>In this sections we are going to complete the bandit lab</p>
-<div class="tags">
-<span>Bandit</span>
-<span>linux</span>
-<span>Bash</span>
-<span>SSH</span>
-</div>
-</a>
-
-<a class="post" href="projects/crack_the_gate2/index.html">
-<h3>> Crack The Gate 2</h3>
-<p> In this section we are going to complete the machine named "Crack The Gate 2" from PicoCTF</p>
-<div class="tags">
-<span>PicoCTF</span>
-<span>linux</span>
-<span>Web Explotation</span>
-<span>Server</span>
-<span>Web</span>
-<span>Caido</span>
-</div>
-</a>
-
-<a class="post" href="projects/cap_htb_machine/index.html">
-<h3>> Cap (HTB Machine)</h3>
-<p>In this sections We are going to complete the Cap machine from HTB, lets check how much it takes us</p>
-<div class="tags">
-<span>Openvpn</span>
-<span>linux</span>
-<span>Bash</span>
-<span>Server</span>
-<span>Web</span>
-<span>HTB</span>
-<span>IDOR</span>
-</div>
-</a>
-
-<a class="post" href="projects/kitty_vs_gnome/index.html">
-<h3>> Cei Project (Kitty vs Gnome)</h3>
-<p>Comparing Kitty vs Gnome-terminal</p>
-<div class="tags">
-<span>linux</span>
-<span>Kitty</span>
-<span>Gnome-terminal</span>
-</div>
-</a>
-
-</div>
-
-<!-- PAGINATION -->
-<div id="pagination"></div>
-
-</main>
-</div>
-
-<!-- JS -->
-<script src="files/script.js"></script>
-
-</body>
+  <!-- JS -->
+  <script src="files/script.js">
+  </script>
+ </body>
 </html>

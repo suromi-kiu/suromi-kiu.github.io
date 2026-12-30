@@ -1,119 +1,14 @@
-document.addEventListener("DOMContentLoaded", () => {
-
-const searchBtn = document.getElementById("searchBtn");
-const searchPanel = document.getElementById("searchPanel");
-const searchInput = document.getElementById("searchInput");
-const posts = Array.from(document.querySelectorAll(".post"));
-const tagContainer = document.getElementById("tagFilters");
-const pagination = document.getElementById("pagination");
-
-let selectedTags = [];
-let currentPage = 1;
-const postsPerPage = 5;
-
-/* TOGGLE SEARCH */
-searchBtn.onclick = () => {
-  searchPanel.classList.toggle("hidden");
-};
-
-/* GET TAGS */
-const allTags = new Set();
-
-posts.forEach(post => {
-  post.querySelectorAll(".tags span").forEach(tag => {
-    allTags.add(tag.textContent.toLowerCase());
-  });
-});
-
-/* RENDER TAGS */
-allTags.forEach(tag => {
-  const el = document.createElement("span");
-  el.textContent = tag;
-
-  el.onclick = () => {
-    el.classList.toggle("active");
-
-    if (selectedTags.includes(tag)) {
-      selectedTags = selectedTags.filter(t => t !== tag);
-    } else {
-      selectedTags.push(tag);
-    }
-
-    currentPage = 1;
-    filterPosts();
-  };
-
-  tagContainer.appendChild(el);
-});
-
-/* FILTER */
-function filterPosts() {
-  const query = searchInput.value.toLowerCase();
-
-  let filtered = posts.filter(post => {
-    const title = post.querySelector("h3").textContent.toLowerCase();
-    const tags = Array.from(post.querySelectorAll(".tags span"))
-      .map(t => t.textContent.toLowerCase());
-
-    const matchName = title.includes(query);
-    const matchTags = selectedTags.length === 0 || selectedTags.every(t => tags.includes(t));
-
-    return matchName && matchTags;
-  });
-
-  renderPosts(filtered);
-}
-
-/* PAGINATION */
-function renderPosts(filtered) {
-  const start = (currentPage - 1) * postsPerPage;
-  const paginated = filtered.slice(start, start + postsPerPage);
-  posts.forEach(p => {
-    p.style.display = "none";
-    // quit highlights
-    p.querySelectorAll(".tags span").forEach(tag => {
-      tag.classList.remove("highlight");
-    });
-  });
-  paginated.forEach(p => {
-    p.style.display = "block";
-    // Selected highlights
-    p.querySelectorAll(".tags span").forEach(tag => {
-      const tagText = tag.textContent.toLowerCase();
-      if (selectedTags.includes(tagText)) {
-        tag.classList.add("highlight");
-      }
-    });
-  });
-  renderPagination(filtered.length);
-}
-
-function renderPagination(total) {
-  pagination.innerHTML = "";
-  const pages = Math.ceil(total / postsPerPage);
-
-  for (let i = 1; i <= pages; i++) {
-    const btn = document.createElement("button");
-    btn.textContent = i;
-
-    if (i === currentPage) btn.classList.add("active");
-
-    btn.onclick = () => {
-      currentPage = i;
-      filterPosts();
-    };
-
-    pagination.appendChild(btn);
-  }
-}
-
-/* SEARCH INPUT */
-searchInput.addEventListener("input", () => {
-  currentPage = 1;
-  filterPosts();
-});
-
-/* INIT */
-filterPosts();
-
+document.addEventListener('DOMContentLoaded',()=>{
+ const posts=[...document.querySelectorAll('.post')],input=document.querySelector('#searchInput'),filters=document.querySelector('#tagFilters'),pagination=document.querySelector('#pagination'),panel=document.querySelector('#searchPanel'),searchBtn=document.querySelector('#searchBtn');
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const tags=new Set(), selected=new Set(); let page=1,view='home'; const size=5;
+ posts.forEach(p=>p.querySelectorAll('.tags span').forEach(t=>tags.add(normalize(t.textContent))));
+ [...tags].sort().forEach(t=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{selected.has(t)?selected.delete(t):selected.add(t);b.classList.toggle('active',selected.has(t));b.setAttribute('aria-pressed',String(selected.has(t)));page=1;render()};filters.append(b)});
+ function clear(){input.value='';selected.clear();filters.querySelectorAll('button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});page=1;render()}
+ function render(){const q=normalize(input.value.trim());const matched=posts.filter(p=>(view!=='writeups'&&view!=='projects'||p.dataset.category===view)&&normalize(p.textContent).includes(q)&&[...selected].every(t=>[...p.querySelectorAll('.tags span')].some(x=>normalize(x.textContent)===t)));posts.forEach(p=>p.hidden=true);matched.slice((page-1)*size,page*size).forEach(p=>{p.hidden=false;p.querySelectorAll('.tags span').forEach(t=>t.classList.toggle('highlight',selected.has(normalize(t.textContent))))});document.querySelector('#resultCount').textContent=`${matched.length} ${matched.length===1?'entry':'entries'} found`;document.querySelector('#emptyResults').hidden=matched.length!==0;pagination.replaceChildren();for(let i=1;i<=Math.ceil(matched.length/size);i++){const b=document.createElement('button');b.textContent=i;if(i===page)b.setAttribute('aria-current','page');b.onclick=()=>{page=i;render()};pagination.append(b)}}
+ function navigate(){view=location.hash.slice(1)||'home';if(!['home','blog','writeups','projects','about'].includes(view))view='home';document.querySelector('#home').hidden=view!=='home';document.querySelector('#about').hidden=view!=='about';document.querySelector('#blog').hidden=view==='about';document.querySelector('#listingTitle').textContent=view==='writeups'?'Security writeups':view==='projects'?'Projects':view==='home'?'Latest entries':'All entries';document.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});page=1;render()}
+ input.oninput=()=>{page=1;render()};document.querySelector('#clearSearch').onclick=clear;
+ searchBtn.onclick=()=>{panel.hidden=!panel.hidden;searchBtn.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus()};
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();panel.hidden=false;searchBtn.setAttribute('aria-expanded','true');input.focus()}});
+ window.addEventListener('hashchange',navigate);navigate();
 });
