@@ -1,41 +1,32 @@
 <!DOCTYPE html>
+
 <html>
-
 <head>
-
-<meta charset="UTF-8">
+<meta charset="utf-8"/>
 <title>Arch Linux Installation</title>
-
-<link rel="stylesheet" href="../../files/style.css">
-<link rel="icon" href="../../images/Designer_3.png" type="image/png">
-
+<link href="../../files/style.css" rel="stylesheet"/>
+<link href="../../images/Designer_3.png" rel="icon" type="image/png"/>
 </head>
 <body>
-
 <nav class="navbar">
 <div class="logo">suromi@terminal:~/arch-Installation$</div>
 <div class="menu">
 <a href="../../index.html">home</a>
 </div>
 </nav>
+<div class="project-page entry-page article"><header class="entry-header"><a class="entry-back" href="../../index.html#blog">← Back to Blog</a><p class="entry-kind">Linux tutorial</p><h1>&gt; Installing ArchLinux</h1><p>Step-by-step notes for installing Arch Linux.</p></header>
 
-
-<div class="project-page">
-
-<h1>> Installing ArchLinux</h1>
 <p>
 The main goal of this guide is to help new users install an Arch Linux system with UEFI. We will use Btrfs as our file system because of its advanced features, including copy-on-write, snapshots, and efficient storage management. Additionally, we will set up automatic snapshots to make system recovery and data protection easier.
-<br><br>
-By the end of this guide, you will have a minimal Arch Linux system installed and ready for customization. You can then install a window manager such as <a href=../ArchLinux_and_hyprland/index.html>Hyprland</a>, i3wm, Sway, Bspwm, Qtile or a desktop environment like <a href="../kde_plasma_on_archlinux/index.html">KDE Plasma.</a>
+<br/><br/>
+By the end of this guide, you will have a minimal Arch Linux system installed and ready for customization. You can then install a window manager such as <a href="../ArchLinux_and_hyprland/index.html">Hyprland</a>, i3wm, Sway, Bspwm, Qtile or a desktop environment like <a href="../kde_plasma_on_archlinux/index.html">KDE Plasma.</a>
 </p>
-
 <div class="toc">
 <p>Sections loaded:</p>
-<ul id='toc-list'>
+<ul id="toc-list">
 </ul>
 </div>
-
-<br>
+<br/>
 <h2 id="Set_up">Set up keyboard layout</h2>
 <p>If you want to know all the available keyboard maps, you must apply the next command</p>
 <div class="terminal-code">
@@ -47,8 +38,7 @@ By the end of this guide, you will have a minimal Arch Linux system installed an
 ls /usr/share/kbd/keymaps/**/*.map.gz 
 </code></pre>
 </div>
-
-<br>
+<br/>
 <p>Also you can search an specific keyboard map by using <a href="https://man.archlinux.org/man/grep.1.en">grep</a>, in this case, I am looking for an english keybaord</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -59,8 +49,7 @@ ls /usr/share/kbd/keymaps/**/*.map.gz
 ls /usr/share/kbd/keymaps/**/*.map.gz | grep en 
 </code></pre>
 </div>
-
-<br>
+<br/>
 <p>Now you can load the layout</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -71,9 +60,7 @@ ls /usr/share/kbd/keymaps/**/*.map.gz | grep en
 loadkeys it
 </code></pre>
 </div>
-<br><br>
-
-
+<br/><br/>
 <h2 id="Int_con">Internet Connection (wifi)</h2>
 <p>By running the next command, you should see an output like this</p>
 <div class="terminal-code">
@@ -85,7 +72,6 @@ loadkeys it
 ping -c 1 archlinux.org
 </code></pre>
 </div>
-
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -98,15 +84,13 @@ ping -c 1 archlinux.org
 suromi@archlinux:~/Images$ kitty +kitten -icat images/ping_output.png
 </div>
 </div>
-<img src="images/ping_output.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/ping_output.png"/>
 </div>
 </div>
-
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br>
-
+<br/>
 <p>
 If you do not have any internet connection, you must use <a href="https://man.archlinux.org/man/iwctl.1">iwctl</a>
 To start an interactive mode do:
@@ -120,7 +104,7 @@ To start an interactive mode do:
 iwctl
 </code></pre>
 </div>
-<br>
+<br/>
 <p>To connect to a network (replace "DEVICE" with your network device and "SSID" with your wifi name):</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -134,11 +118,8 @@ iwctl
 [iwd]# station DEVICE connect SSID
 </code></pre>
 </div>
-<br><br>
-
-
+<br/><br/>
 <h2 id="clock">System Clock</h2>
-
 <p>To activate the ntp you can do:</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -149,10 +130,8 @@ iwctl
 systemctl enable systemd-timesyncd.service
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2 id="disk">Disk Partitioning</h2>
-
 <p>First, you have to check your device, you can use the following command:</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -163,8 +142,7 @@ systemctl enable systemd-timesyncd.service
 lsblk
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>You also can Use fdisk:</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -175,8 +153,7 @@ lsblk
 fdisk -l
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>To make the partitions we can use cfdisk:</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -187,31 +164,28 @@ fdisk -l
 cfdisk /dev/sda
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>I am going to use the following partitions by the installation</p>
-
 <table class="hacker-table">
-    <thead>
-        <tr>
-            <th>Disk</th>
-            <th>Size</th>
-            <th>Type</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        <tr>
-            <td>/dev/sda1 or /dev/nvme0n1p1</td>
-            <td>512M</td>
-            <td>EFI system</td>
-        </tr>
-        <tr>
-            <td>/dev/sda2 or /dev/nvme0n1p2</td>
-            <td>All the remaining space</td>
-            <td>Linux filesystem</td>
-        </tr>
-    </tbody>
+<thead>
+<tr>
+<th>Disk</th>
+<th>Size</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/dev/sda1 or /dev/nvme0n1p1</td>
+<td>512M</td>
+<td>EFI system</td>
+</tr>
+<tr>
+<td>/dev/sda2 or /dev/nvme0n1p2</td>
+<td>All the remaining space</td>
+<td>Linux filesystem</td>
+</tr>
+</tbody>
 </table>
 <div class="preview-block">
 <div class="image-window">
@@ -225,16 +199,14 @@ cfdisk /dev/sda
 suromi@archlinux:~/Images$ kitty +kitten icat cfdisk.png
 </div>
 </div>
-<img src="images/cfdisk.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/cfdisk.png"/>
 </div>
 </div>
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br><br>
-
+<br/><br/>
 <h2 id="Formating">Formating and Mounting partitions</h2>
-
 <p>I chose btrfs as filesystem due to is generally considered better than ext4 for modern desktop or workstation use because of its advanced data integrity, snapshot, and volume management features:</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -247,8 +219,7 @@ mkfs.btrfs /dev/sda2
 mount /dev/sda2 /mnt
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Lets Mount the btrfs and efi filesystems, I will compress with zstd because it provides the best balance of high compression ratios, fast compression speeds, and low CPU usage:</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -269,10 +240,8 @@ mkdir -p /mnt/efi
 mount /dev/sda1 /mnt/efi
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Installing essential packages</h2>
-
 <p>In this section we are installing some important packages with pacstrap</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -283,10 +252,8 @@ mount /dev/sda1 /mnt/efi
 pacstrap -K /mnt base linux linux-firmware base-devel git zsh sudo man grub efibootmgr nvim networkmanager wireplumber pipewire pipewire-alsa pipewire-jack pipewire-pulse inotify-tools btrfs-progs timeshift grub-btrfs 
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Fstab</h2>
-
 <p>Use the following command to generate an fstab file</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -294,13 +261,11 @@ pacstrap -K /mnt base linux linux-firmware base-devel git zsh sudo man grub efib
 <button class="copy-btn">copy</button>
 </div>
 <pre><code id="code1">
-genfstab -U /mnt >> /mnt/etc/fstab
+genfstab -U /mnt &gt;&gt; /mnt/etc/fstab
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Chroot</h2>
-
 <p>We are going directly interact with our system</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -311,10 +276,8 @@ genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Time</h2>
-
 <p>Set the time zone by the next command</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -325,8 +288,7 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Then we have to generate the /etc/adjtime</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -337,10 +299,8 @@ ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime
 hwclock --systohc
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Localization</h2>
-
 <p>To set the correct languague and region we should edit /etc/locale.gen and uncomment the UTF-8 locales (in my case #en_US.UTF-8)</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -351,8 +311,7 @@ hwclock --systohc
 nvim /etc/locale.gen
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -365,14 +324,13 @@ nvim /etc/locale.gen
 suromi@archlinux:~/Images$ kitty +kitten icat locales.png
 </div>
 </div>
-<img src="images/locales.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/locales.png"/>
 </div>
 </div>
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br><br>
-
+<br/><br/>
 <p>The next step is generate the locales by running</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -383,8 +341,7 @@ suromi@archlinux:~/Images$ kitty +kitten icat locales.png
 locale-gen
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>To set up the LANG variable we have to create the locale.conf</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -392,11 +349,10 @@ locale-gen
 <button class="copy-btn">copy</button>
 </div>
 <pre><code id="code1">
-echo "LANG=en_US.UTF-8" > /etc/locale.conf
+echo "LANG=en_US.UTF-8" &gt; /etc/locale.conf
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Then we are setting the console keyboard layout</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -404,13 +360,11 @@ echo "LANG=en_US.UTF-8" > /etc/locale.conf
 <button class="copy-btn">copy</button>
 </div>
 <pre><code id="code1">
-echo "KEYMAP=en" > /etc/vconsole.conf
+echo "KEYMAP=en" &gt; /etc/vconsole.conf
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Network configuration</h2>
-
 <p>In order to assing and identifiable name to our system, we need to create the hostname file</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -418,11 +372,10 @@ echo "KEYMAP=en" > /etc/vconsole.conf
 <button class="copy-btn">copy</button>
 </div>
 <pre><code id="code1">
-echo "PedroArchlinux" > /etc/hostname
+echo "PedroArchlinux" &gt; /etc/hostname
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>After creating the hostname file, we are going to add the following line in /etc/hosts (you can use nvim to open the file)</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -435,10 +388,8 @@ echo "PedroArchlinux" > /etc/hostname
 127.0.1.1 PedroArchlinux
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Creating an user</h2>
-
 <p>To create an user we must use the following commands</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -450,8 +401,7 @@ useradd -mG wheel pedro
 passwd pedro
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>To let members of wheel group we have to open the file /etc/sudoers and uncomment an specific line (you can use nvim)</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -463,8 +413,7 @@ passwd pedro
 %wheel ALL=(ALL:ALL) ALL
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -477,16 +426,14 @@ passwd pedro
 suromi@archlinux:~/Images$ kitty +kitten icat sudoers.png
 </div>
 </div>
-<img src="images/sudoers.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/sudoers.png"/>
 </div>
 </div>
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Boot loader</h2>
-
 <p>Now we are going to install grub</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -497,8 +444,7 @@ suromi@archlinux:~/Images$ kitty +kitten icat sudoers.png
 grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB 
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Then generate the grub config</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -509,10 +455,8 @@ grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB
 grub-mkconfig -o /boot/grub/grub.cfg
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Umount and Reboot</h2>
-
 <div class="terminal-code">
 <div class="terminal-header">
 <span>terminal</span>
@@ -524,10 +468,8 @@ umount -R /mnt
 reboot
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Last Settings</h2>
-
 <p>After rebooting and login, we have to connect our system to internet, we are going to use nmcli, but first we have to enable networkmanager</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -539,8 +481,7 @@ sudo systemctl enable NetworkManager
 sudo systemctl start NetworkManager
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>After that we can use nmcli (repalce SSID with your network name and pass with your network's password)</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -551,8 +492,7 @@ sudo systemctl start NetworkManager
 nmcli dev wifi connect SSID password YOURPASSWORD
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Enable the time synchronization service</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -563,10 +503,8 @@ nmcli dev wifi connect SSID password YOURPASSWORD
 timedatectl set-ntp true
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Automatic Snapshots</h2>
-
 <p>By doing automatic snapshots we have to edit the grub-btrfs</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -581,10 +519,8 @@ sudo systemctl --edit --full grub-btrfsd
 sudo systemctl enable grub-btrfsd
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Installing yay</h2>
-
 <p>Yay ("Yet another Yogurt") is a popular, Go-language-based AUR (Arch User Repository) helper for Arch Linux that streamlines installing packages</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -599,10 +535,8 @@ makepkg -si
 yay -S timeshift-autosnap
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>Installing nvidia Drivers</h2>
-
 <p>If you have a nvidia card, you might be intereted in the following steps to install your card's drivers</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -614,8 +548,7 @@ yay -S timeshift-autosnap
 sudo pacman -S nvdia-dkms nvidia-utils nvidia-settings linux-headers egl-wayland
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Enable DRM Kernel Mode Settings</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -627,8 +560,7 @@ sudo nvim /etc/default/grub
 # find the line GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet" and add the following line GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet nvidia_drm.modeset=1"
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Then regenerate the GRUB</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -639,8 +571,7 @@ sudo nvim /etc/default/grub
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>Adding nvidia modules to initramfs</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -652,8 +583,7 @@ sudo nvim /etc/mkinitcpio.conf
 # find the line which contains MODULES=() and add MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>rebuilding mkinitcpio and reboot system</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -665,8 +595,7 @@ sudo mkinitcpio -P
 reboot
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <p>check if the Nvidia drivers are correctly installed</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -677,11 +606,9 @@ reboot
 nvidia-smi
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2>The end</h2>
 <p>Have a nice day sr :)</p>
-
 </div>
 <script src="../../files/image_clicker.js"></script>
 <script src="../../files/copy_button.js"></script>

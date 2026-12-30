@@ -1,40 +1,32 @@
 <!DOCTYPE html>
+
 <html>
-
 <head>
-
-<meta charset="UTF-8">
+<meta charset="utf-8"/>
 <title>Arch Linux Installation</title>
-
-<link rel="stylesheet" href="../../files/style.css">
-<link rel="icon" href="../../images/Designer_3.png" type="image/png">
-
+<link href="../../files/style.css" rel="stylesheet"/>
+<link href="../../images/Designer_3.png" rel="icon" type="image/png"/>
 </head>
 <body>
-
 <nav class="navbar">
 <div class="logo">suromi@terminal:~/Hypr_Installation$</div>
 <div class="menu">
 <a href="../../index.html">home</a>
 </div>
 </nav>
+<div class="project-page entry-page article"><header class="entry-header"><a class="entry-back" href="../../index.html#blog">← Back to Blog</a><p class="entry-kind">Linux tutorial</p><h1>&gt; Hyprland Installation</h1><p>Notes on setting up Hyprland on Arch Linux.</p></header>
 
-
-<div class="project-page">
-
-<h1>> Hyprland Installation</h1>
 <p>
 After Installing a Linux Distribution such as Kali Linux, Parrot OS or Ubuntu, one of the first things we notice is that they come with a graphical user interface (GUI) already installed. However, when we install Arch Linux, we may be surprised to find that there is no graphical interface.
-<br>
+<br/>
 The reason is that Arch Linux follow a minimalist installation philosophy. Unlike many other distributions, it provides a basic system and allows users to build their enviroments according to preferences and needs.
-<br>
+<br/>
 To get a graphical interface, we must manually install and configure the necessary components. We can choose between Window Manager, such as Hyprland, bspwm, i3 or Desktop enviroments, such as KDE Plasma. The choise depends on our personal preferences, hardware capabilities, and specific requirements.
-<br>
+<br/>
 By the end of this section, you will know how to succesfully install a Window Manager (Hyprland), the necessary packages and settings to start working in our graphical interface.
 Note: We are setting my settings and desing.
-<br><br>
+<br/><br/>
 </p>
-
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -47,22 +39,19 @@ Note: We are setting my settings and desing.
 suromi@archlinux:~/Images$ kitty +kitten -icat HyprArch.png
 </div>
 </div>
-<img src="images/HyprArch.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/HyprArch.png"/>
 </div>
 </div>
-
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br>
-
+<br/>
 <div class="toc">
 <p>Sections loaded:</p>
-<ul id='toc-list'>
+<ul id="toc-list">
 </ul>
 </div>
-
-<br>
+<br/>
 <h2 id="nvidia_drivres">Nvidia Drivers</h2>
 <p>If you have not installed your Nvidia Drivers, you must go go to the link under this instrucion and follow the steps</p>
 <div class="terminal-code">
@@ -74,8 +63,7 @@ suromi@archlinux:~/Images$ kitty +kitten -icat HyprArch.png
 https://suromi-kiu.github.io/projects/ArchLinux_Installation/index.html#section-17
 </code></pre>
 </div>
-
-<br>
+<br/>
 <h2 id="install_packages">Install necessary Packages</h2>
 <p>After a succesfully and clean installation of Archlinux, We have to install the following packages</p>
 <div class="terminal-code">
@@ -95,8 +83,7 @@ libnotify wl-clipboard wlogout inotify-tools jq \
 grim slurp swappy xdg-user-dirs
 </code></pre>
 </div>
-
-<br>
+<br/>
 <p>Then, we must enable the following services, if we do not, interned and start menu will fail</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -108,8 +95,7 @@ sudo systemctl enable NetworkManager
 sudo systemctl enable sddm
 </code></pre>
 </div>
-
-<br>
+<br/>
 <p>then reboot your system</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -120,8 +106,7 @@ sudo systemctl enable sddm
 reboot
 </code></pre>
 </div>
-<br><br>
-
+<br/><br/>
 <h2 id="set_kitty_conf">Setting Kitty Confs</h2>
 <p>After Login into your system, The very first thing we will do is setting out terminal, in this case, kitty. We will copy the following code into the path ".config/kitty/kitty.conf"</p>
 <div class="terminal-code">
@@ -233,7 +218,6 @@ map f4 paste_from_buffer b
 shell zsh
 </code></pre>
 </div>
-
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -246,15 +230,13 @@ shell zsh
 suromi@archlinux:~/Images$ kitty +kitten -icat images/ping_output.png
 </div>
 </div>
-<img src="images/ping_output.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/ping_output.png"/>
 </div>
 </div>
-
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br>
-
+<br/>
 </div>
 <script src="../../files/image_clicker.js"></script>
 <script src="../../files/copy_button.js"></script>

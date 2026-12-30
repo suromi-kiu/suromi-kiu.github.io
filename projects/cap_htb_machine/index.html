@@ -1,33 +1,24 @@
 <!DOCTYPE html>
+
 <html>
-
 <head>
-
-<meta charset="UTF-8">
+<meta charset="utf-8"/>
 <title>Cap HTB Machine</title>
-<link rel="stylesheet" href="../../files/style.css">
-<link rel="icon" href="../../images/Designer_3.png" type="image/png">
-
+<link href="../../files/style.css" rel="stylesheet"/>
+<link href="../../images/Designer_3.png" rel="icon" type="image/png"/>
 </head>
-
 <body>
-
 <nav class="navbar">
-
 <div class="logo">suromi@terminal:~/cap_machine$</div>
-
 <div class="menu">
 <a href="../../index.html">home</a>
 </div>
 </nav>
+<div class="project-page entry-page writeup"><header class="entry-header"><a class="entry-back" href="../../index.html#writeups">← Back to Writeups</a><p class="entry-kind">Hack The Box · Machine</p><h1>&gt; Cap — Hack The Box Machine</h1><p>Notes from solving the Cap machine.</p></header>
 
-
-<div class="project-page">
-<h1>> Installing ArchLinux + hyprland</h1>
 <p>
 The main goal of this guide is trying to solve the cap HTB machine, we are going to use <a href="https://wiki.archlinux.org/title/OpenVPN">opevpn</a> and <a href="https://www.wireshark.org/docs/man-pages/tshark.html">tshark</a> to look for a password and user in the 0.pcap file
 </p>
-
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -40,25 +31,22 @@ The main goal of this guide is trying to solve the cap HTB machine, we are going
 suromi@archlinux:~/Images$ kitty +kitten -icat htb.png
 </div>
 </div>
-<img src="images/cap_full_image.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/cap_full_image.png"/>
 </div>
 </div>
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-
 <div class="toc">
 <p>Sections loaded:</p>
-<ul id='toc-list'>
+<ul id="toc-list">
 </ul>
 </div>
-<br>
-
+<br/>
 <h2 id="First steps">Download and Connecting to your vpn</h2>
 <p>
 We have to download the 'US Machines 3' vpn, click on the following section 
 </p>
-
 <div class="preview-block">
 <div class="image-window">
 <div class="window-bar">
@@ -71,14 +59,13 @@ We have to download the 'US Machines 3' vpn, click on the following section
 suromi@archlinux:~/Images$ kitty +kitten -icat click_us_machines3.png
 </div>
 </div>
-<img src="images/click_us_machines3.png" class="preview-img" onclick="openImage(this)">
+<img class="preview-img" onclick="openImage(this)" src="images/click_us_machines3.png"/>
 </div>
 </div>
 <div id="image-viewer" onclick="closeImage()">
-<img id="fullscreen-img">
+<img id="fullscreen-img"/>
 </div>
-<br>
-
+<br/>
 <p>Then we have to install openvpn (if you do not have it)</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -90,8 +77,7 @@ suromi@archlinux:~/Images$ kitty +kitten -icat click_us_machines3.png
 sudo pacman -S openvpn
 </code></pre>
 </div>
-<br>
-
+<br/>
 <p>Then use openvpn to connect to your HTB vpn by executing the following command</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -102,8 +88,7 @@ sudo pacman -S openvpn
 sudo openvpn us_machines.ovpn
 </code></pre>
 </div>
-<br>
-
+<br/>
 <p>Then use openvpn to connect to your HTB vpn by executing the following command</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -114,12 +99,10 @@ sudo openvpn us_machines.ovpn
 sudo openvpn us_machines.ovpn
 </code></pre>
 </div>
-<br>
-
+<br/>
 </div>
 <script src="../../files/image_clicker.js"></script>
 <script src="../../files/copy_button.js"></script>
 <script src="../../files/sections.js"></script>
-
 </body>
 </html>

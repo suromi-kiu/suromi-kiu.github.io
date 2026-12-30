@@ -1,42 +1,29 @@
 <!DOCTYPE html>
+
 <html>
-
 <head>
-
-<meta charset="UTF-8">
+<meta charset="utf-8"/>
 <title>Bandit Lab</title>
-
-<link rel="stylesheet" href="../../files/style.css">
-
+<link href="../../files/style.css" rel="stylesheet"/>
 </head>
-
 <body>
-
 <nav class="navbar">
-
 <div class="logo">suromi@terminal:~/Bandit$</div>
-
 <div class="menu">
 <a href="../../index.html">home</a>
 </div>
-
 </nav>
-
-
-<div class="project-page">
-
-<h1>> Playing the bandit lab</h1>
+<div class="project-page entry-page writeup"><header class="entry-header"><a class="entry-back" href="../../index.html#writeups">← Back to Writeups</a><p class="entry-kind">OverTheWire · Bandit</p><h1>&gt; Playing the bandit lab</h1><p>Challenge notes and lessons from the Bandit lab.</p></header>
 
 <p>
 In this guide, we are going to complete the bandit lab by establishing ssh connections. You can check every exercise clicking on <a href="https://overthewire.org/wargames/bandit/">Bandit lab</a>
 </p>
 <div class="toc">
 <p>Sections loaded:</p>
-<ul id='toc-list'>
+<ul id="toc-list">
 </ul>
 </div>
-
-<br>
+<br/>
 <h2 id="ssh">How to establish a ssh connection</h2>
 <p>We can use the command ssh to establish a connection, in order to make a connection between our machine and bandit, we have to use the port 2220. Check the following example</p>
 <div class="terminal-code">
@@ -49,8 +36,7 @@ In this guide, we are going to complete the bandit lab by establishing ssh conne
 ssh bandit0@bandit.labs.overthewire.org -p 2220 
 </code></pre>
 </div>
-
-<br>
+<br/>
 <p>If you want a way to make a ssh connection that provides you more options such as, providing password or sending commands, you can use sshpass instead of ssh. Check the example</p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -64,8 +50,7 @@ sshpass -p "PASSWORD" ssh bandit0@bandit.labs.overthewire.org -p 2220
 sshpass -p "PASSWORD" ssh bandit0@bandit.labs.overthewire.org -p 2220 "whoami" 
 </code></pre>
 </div>
-
-<br>
+<br/>
 <p>Another way is using my script providing the user and the password, you can get it by cloning <a href="https://github.com/suromi-kiu/Bash_functions.git">Bash functions</a></p>
 <div class="terminal-code">
 <div class="terminal-header">
@@ -83,9 +68,7 @@ git clone https://github.com/suromi-kiu/Bash_functions.git
 ./bandit_connection.sh bandit0 bandit0
 </code></pre>
 </div>
-
-<h2 id="bandit1">Bandit0 -> Bandit1</h2>
-
+<h2 id="bandit1">Bandit0 -&gt; Bandit1</h2>
 </div>
 <script src="../../files/script.js"></script>
 <script src="../../files/sections.js"></script>
