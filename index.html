@@ -33,6 +33,10 @@
 <a data-view="projects" href="#projects">
      Projects
     </a>
+<a data-view="certifications" href="#certifications">
+     Certifications
+    </a>
+<a data-view="cv" href="#cv">CV</a>
 <a data-view="about" href="#about">
      About
     </a>
@@ -73,9 +77,6 @@
 <div class="social">
 <a href="https://github.com/suromi-kiu">
        GitHub ↗
-      </a>
-<a href="https://www.linkedin.com/in/cesar-giancarlo-flores-bedoy-4835983b1">
-       LinkedIn
       </a>
 </div>
 <h3>
@@ -130,6 +131,15 @@
  </div></section>
  <section class="about-section"><p class="eyebrow">03 / current focus</p><h2>My learning environment</h2><div class="tags"><span>Arch Linux</span><span>Hyprland</span><span>Kitty</span><span>Bash</span><span>CTF</span><span>Web security</span></div></section>
  <section class="about-section about-contact"><p class="eyebrow">04 / contact</p><h2>Find me online</h2><p>You can follow my work and explore my repositories on GitHub.</p><a class="cta" href="https://github.com/suromi-kiu" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></section>
+</section>
+<section id="cv" hidden aria-labelledby="cvTitle">
+<header class="cert-header"><p class="eyebrow">suromi@terminal:~$ cat ~/cv.pdf</p><h1 id="cvTitle">Curriculum Vitae<span>.</span></h1><p>My background, technical skills and experience.</p></header>
+<div class="cv-panel"><h2>My CV</h2><p id="cvNote">My CV will be available here soon.</p><div id="cvActions" hidden><a class="cta" href="files/cv.pdf" target="_blank" rel="noopener">View CV ↗</a> <a class="cta" href="files/cv.pdf" download>Download PDF ↓</a></div></div>
+</section>
+<section id="certifications" hidden aria-labelledby="certTitle">
+<header class="cert-header"><p class="eyebrow">suromi@terminal:~$ ls ~/certifications</p><h1 id="certTitle">Certifications<span>.</span></h1><p>Credentials earned along my learning journey. Explore each certification to see how I prepared and what I learned.</p></header>
+<div class="cert-grid" id="certGrid"></div>
+<p class="cert-note" id="certEmpty">No certifications added yet. Check back soon!</p>
 </section>
 <section aria-label="Entries" class="listing" id="blog">
 <div class="section-heading">
@@ -313,6 +323,10 @@
 </main>
 </div>
 <!-- JS -->
+<link rel="stylesheet" href="files/certifications.css">
+<script src="files/certifications.js"></script>
+<script src="files/certification-gallery.js"></script>
+<script src="files/cv.js"></script>
 <script src="files/script.js">
 </script>
 </body>
